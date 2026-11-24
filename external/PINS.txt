@@ -1,0 +1,7 @@
+# dir  repo  sha  date   (lines starting with # are reference-only: not fetched; remove the # to fetch)
+# apex-skyrl-recipe    Mercor-Intelligence/ApexAgents-SkyRL-Recipe    8e7702f03b74  2026-09-01
+archipelago          Mercor-Intelligence/archipelago                e85b5051da53  2026-11-22
+harbor               harbor-framework/harbor                        96c86af3bc6d  2026-11-20
+# skyrl                skyrl-project/SkyRL                            9cbb1bc09f27  2026-11-20
+tinker-cookbook      thinking-machines-lab/tinker-cookbook          8bf7dd6192a3  2026-11-20
+# tinker               thinking-machines-lab/tinker                   62c4e8cde229  2026-11-18
