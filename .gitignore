@@ -1,0 +1,31 @@
+# --- secrets: never commit -------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+.modal.toml
+# Claude Code session transcripts: they contain pasted keys and APEX task content
+sessions/
+
+# --- third-party code and data: re-fetch with scripts/, never commit --------
+# external/ holds other people's repos (one has no licence), data/ holds
+# datasets (CC-BY or gated). Only the pin list and the data README are ours.
+external/*
+!external/PINS.txt
+data/*
+!data/README.md
+
+# --- run outputs --------------------------------------------------------------
+runs/
+# per-attempt results hold APEX task content (file text, rubric verdicts): internal only
+stage*/results/
+jobs/
+wandb/
+*.sqlite
+*.log
+
+# --- python / os ----------------------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
