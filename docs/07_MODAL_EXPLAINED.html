@@ -1,0 +1,385 @@
+<title>APEX RL on Modal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column (~70ch) with wide bands for diagrams and tables; a section index up top. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #17202b;
+  --muted: #566273;
+  --line: #d9dee6;
+  --accent: #2f55c8;
+  --accent-soft: #e6ecfb;
+  --ok: #1d7a4d;      --ok-soft: #e3f3ea;
+  --warn: #9a5b00;    --warn-soft: #fbeed6;
+  --info: #3b4a63;    --info-soft: #e9edf3;
+  --code-bg: #eef1f5;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --surface: #161d27; --ink: #e5e9ef; --muted: #9aa6b6; --line: #2a3442;
+    --accent: #8ea7ff; --accent-soft: #1d2846;
+    --ok: #6fd4a0; --ok-soft: #133024; --warn: #f2b65c; --warn-soft: #362712; --info: #b8c4d6; --info-soft: #222c3a;
+    --code-bg: #1c2532; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --surface: #161d27; --ink: #e5e9ef; --muted: #9aa6b6; --line: #2a3442;
+  --accent: #8ea7ff; --accent-soft: #1d2846;
+  --ok: #6fd4a0; --ok-soft: #133024; --warn: #f2b65c; --warn-soft: #362712; --info: #b8c4d6; --info-soft: #222c3a;
+  --code-bg: #1c2532; color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 1040px; margin: 0 auto; padding-block: 40px 80px;
+        padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+        display: grid; gap: 56px; }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p, ul, ol { margin: 0; }
+section { display: grid; gap: 18px; scroll-margin-top: 16px; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+a { color: var(--accent); }
+a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.hero { display: grid; gap: 16px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 500; }
+
+nav.index { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 14px; }
+nav.index ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 20px; }
+nav.index a { text-decoration: none; color: var(--ink); font-size: 0.93rem; }
+nav.index a span { font-family: var(--mono); color: var(--muted); margin-right: 8px; font-size: 0.8rem; }
+nav.index a:hover { color: var(--accent); }
+
+.wide { overflow-x: auto; min-width: 0; }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; overflow-x: auto; }
+.diagram pre.mermaid { margin: 0; background: transparent; font-family: var(--body); }
+.caption { font-size: 0.85rem; color: var(--muted); }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; min-width: 620px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-weight: 600; }
+td ul { padding-left: 18px; }
+
+.key { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; border-radius: 0 8px 8px 0; max-width: 70ch; }
+.key strong { display: block; font-family: var(--display); margin-bottom: 4px; }
+
+ol.steps { padding-left: 22px; display: grid; gap: 8px; max-width: 70ch; }
+ul.plain { padding-left: 20px; display: grid; gap: 6px; max-width: 70ch; }
+
+.chip { display: inline-block; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+        padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chip.ok { color: var(--ok); background: var(--ok-soft); }
+.chip.warn { color: var(--warn); background: var(--warn-soft); }
+.chip.info { color: var(--info); background: var(--info-soft); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card p { font-size: 0.93rem; color: var(--muted); }
+.card .label { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.tour { list-style: none; padding: 0; display: grid; gap: 10px; max-width: 78ch; }
+.tour li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+.tour input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); grid-row: span 2; }
+.tour label { font-weight: 600; cursor: pointer; }
+.tour p { grid-column: 2; font-size: 0.93rem; color: var(--muted); }
+.tour li.done label { color: var(--muted); text-decoration: line-through; }
+.progress { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media (max-width: 480px) { body { font-size: 15px; } .page { gap: 44px; } }
+</style>
+
+<div class="page">
+
+<header class="hero">
+  <span class="eyebrow">apex-agents-rl · stage 1a</span>
+  <h1>How the run works on Modal</h1>
+  <p class="lede">Who runs what, who can talk to whom, where data and keys live, how an answer becomes a reward, how the model could cheat, and how to watch all of it in the Modal dashboard.</p>
+  <div class="facts">
+    <span>Stand-in agent <b>GLM 5.3 Flash</b></span>
+    <span>Judge <b>DeepSeek V4.1 Flash</b></span>
+    <span>Tasks <b>140 training</b></span>
+    <span>Live during 1a <b>~27 containers</b></span>
+    <span>Tool call <b>~0.4 s</b></span>
+  </div>
+</header>
+
+<nav class="index" aria-label="Sections">
+  <ol>
+    <li><a href="#picture"><span>01</span>The picture</a></li>
+    <li><a href="#vocabulary"><span>02</span>Modal's vocabulary</a></li>
+    <li><a href="#attempt"><span>03</span>One attempt</a></li>
+    <li><a href="#network"><span>04</span>Networking</a></li>
+    <li><a href="#storage"><span>05</span>Storage and secrets</a></li>
+    <li><a href="#fresh"><span>06</span>Fresh sandbox per attempt</a></li>
+    <li><a href="#grading"><span>07</span>Grading</a></li>
+    <li><a href="#hacking"><span>08</span>Reward hacking and leaks</a></li>
+    <li><a href="#tour"><span>09</span>Dashboard tour</a></li>
+    <li><a href="#code"><span>10</span>Where the code is</a></li>
+  </ol>
+</nav>
+
+<section id="picture">
+  <h2>The whole run in one picture</h2>
+  <p class="prose">Solid arrows travel over the network. Dotted arrows go through Modal itself: its control channel and its secret store.</p>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  subgraph LAP["Your laptop"]
+    CLI["modal run … proxy_run<br/>prints progress · writes proxy_run.jsonl"]
+  end
+  subgraph MODAL["Modal"]
+    subgraph APP["App apexrl-stage1 · this run"]
+      ATT["Function attempt<br/>the driver · up to 20 containers<br/>0.25 CPU · internet on · has the key"]
+      GRD["Function grade_answer<br/>Mercor's grader image<br/>up to 12 containers"]
+    end
+    WLD["Sandbox: the company<br/>one per attempt<br/>no internet · no open ports"]
+    VOL[("Volume apexrl-data<br/>240 tasks: questions, seed files,<br/>rubrics, expert answers · runs/")]
+    SEC{{"Secret apexrl-judge<br/>Sarvam key"}}
+  end
+  subgraph NET["Internet"]
+    GLM["Sarvam · GLM 5.3 Flash<br/>the agent's brain"]
+    JDG["Sarvam · DeepSeek V4.1 Flash<br/>the judge"]
+  end
+  CLI -- "attempt.map(140 tasks)" --> ATT
+  VOL -- "question + seed files" --> ATT
+  ATT -- "HTTPS: conversation → next tool call" --> GLM
+  ATT -. "create · run command · delete<br/>Modal control channel" .-> WLD
+  ATT -- "final answer" --> GRD
+  VOL -- "rubric" --> GRD
+  GRD -- "HTTPS: one question per rubric line" --> JDG
+  SEC -. "env vars" .-> ATT
+  SEC -. "env vars" .-> GRD
+</pre>
+  </div>
+  <p class="caption">The company sandbox never touches the volume, the secret or the internet. The only thing that leaves it is the output of commands, and in the end the answer text.</p>
+</section>
+
+<section id="vocabulary">
+  <h2>Modal's vocabulary, and where each piece lives here</h2>
+  <div class="wide">
+    <table>
+      <thead><tr><th>Term</th><th>What it is</th><th>In this project</th><th>In the dashboard</th></tr></thead>
+      <tbody>
+        <tr><td>App</td><td>A named group of functions. <em>Ephemeral</em> lives for one <code>modal run</code>; <em>deployed</em> stays until you stop it.</td>
+            <td>Three entries: this run (ephemeral, detached); an empty deployed holder our code created so sandboxes have a parent; the same kind of holder from stage 0.</td><td>Apps</td></tr>
+        <tr><td>Function</td><td>Python code Modal runs for you in containers it starts and stops itself. <code>.remote()</code> runs one call; <code>.map()</code> runs many in parallel, up to <code>max_containers</code>. A warm container picks up the next item.</td>
+            <td><code>attempt</code>, <code>grade_answer</code></td><td>App → function → calls, logs, containers</td></tr>
+        <tr><td>Sandbox</td><td>A container your code starts itself and drives by sending it commands. Modal's tool for running untrusted code, such as an agent's.</td>
+            <td>The company ("world")</td><td>Holder app → Sandboxes</td></tr>
+        <tr><td>Image</td><td>The starting filesystem of a container. Built or pulled once, then cached.</td>
+            <td>Company images (Mercor's public registry, pinned by digest); the grader image; our driver image (slim Python + httpx + our <code>src/</code>, uploaded each run)</td><td>Images, build logs</td></tr>
+        <tr><td>Volume</td><td>A shared network disk that persists between runs.</td><td><code>apexrl-data</code></td><td>Storage → Volumes</td></tr>
+        <tr><td>Secret</td><td>An encrypted bundle of environment variables.</td><td><code>apexrl-judge</code></td><td>Secrets</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key"><strong>Why two functions</strong>They need different images: the driver only needs Python and an HTTP library, the grader needs Mercor's verifier image with all its dependencies. Keeping them apart also keeps the rubric out of the container that holds the agent's conversation.</div>
+  <p class="prose"><code>--detach</code> keeps the run going on Modal if your laptop sleeps. Each result is also written to the volume, so nothing is lost.</p>
+</section>
+
+<section id="attempt">
+  <h2>One attempt, step by step</h2>
+  <div class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant L as Laptop
+  participant D as attempt (driver)
+  participant W as Company sandbox
+  participant M as GLM on Sarvam
+  participant G as grade_answer
+  participant J as Judge on Sarvam
+  L->>D: one task (from attempt.map)
+  D->>W: create from the company image, offline
+  D->>W: pipe in this task's seed files
+  W-->>D: ready after ~45 s boot
+  loop until submit_answer, at most 20 turns
+    D->>M: conversation so far + 3 tool definitions
+    M-->>D: "run this bash / python"
+    D->>W: run the command (~0.4 s)
+    W-->>D: output, at most 16,000 characters
+  end
+  D->>W: delete (the company and its changes are gone)
+  D->>G: final answer text
+  G->>J: one question per rubric line
+  J-->>G: pass / fail + reason
+  G-->>D: reward between 0 and 1
+  D-->>L: record (also saved on the volume)
+</pre>
+  </div>
+  <ol class="steps">
+    <li><strong>Laptop.</strong> <code>attempt.map(140 tasks)</code> queues 140 jobs on Modal. From then on the laptop only prints progress.</li>
+    <li><strong>Modal.</strong> Starts up to 20 <code>attempt</code> containers. Each takes one task, then the next.</li>
+    <li><strong>Start the company.</strong> The driver reads the task's question from the volume and asks Modal for a new sandbox from that company's image, possibly on another machine. It pipes in the seed files; the company boots in about 45 s.</li>
+    <li><strong>The loop.</strong> The conversation goes to GLM over HTTPS; GLM answers "run this command"; the driver asks Modal to run it inside the company; the output goes back into the conversation. The model never runs inside the company, only its commands do.</li>
+    <li><strong>Grade.</strong> On <code>submit_answer</code> the driver deletes the sandbox, then calls <code>grade_answer</code>. Its result is the reward.</li>
+    <li><strong>Save.</strong> The record goes to the volume (<code>runs/stage1-proxy/&lt;task&gt;.json</code>) and back to your laptop.</li>
+  </ol>
+</section>
+
+<section id="network">
+  <h2>Networking: who can talk to whom</h2>
+  <div class="wide">
+    <table>
+      <thead><tr><th>From → to</th><th>Possible?</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Driver → Sarvam (agent model)</td><td><span class="chip ok">yes</span></td><td>HTTPS; the driver's internet is on</td></tr>
+        <tr><td>Grader → Sarvam (judge)</td><td><span class="chip ok">yes</span></td><td>HTTPS</td></tr>
+        <tr><td>Driver → company</td><td><span class="chip info">yes, not by network</span></td><td>Modal's control channel: "run this command in that container, send back the output"</td></tr>
+        <tr><td>Company → internet</td><td><span class="chip ok">blocked</span></td><td>Checked: name lookup fails inside the company</td></tr>
+        <tr><td>Internet → company</td><td><span class="chip ok">blocked</span></td><td>No open ports</td></tr>
+        <tr><td>Container ↔ container directly</td><td><span class="chip info">no</span></td><td>They connect only through function calls, commands sent via Modal, or the shared volume</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key"><strong>Sending a command into a container is not networking</strong>It travels through Modal's own control channel to the machine running the container. That is why the company can be fully offline and still be driven. Our first design reached Mercor's tools through an open port, a public web address into the company. Modal won't block the internet on a container with an open port, so that design left the company online; it is one reason we switched to direct commands.</div>
+  <p class="prose"><strong>Isolation.</strong> Modal runs containers on gVisor, a layer that stands in for the operating system between the container and the real machine. That is why our memory probe saw the host's 213 GB instead of the container's own limit.</p>
+</section>
+
+<section id="storage">
+  <h2>Storage and secrets</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Volume · apexrl-data</span><h3>The task library</h3>
+      <p>All 240 tasks (77 MB): question, seed files, rubric and expert answer for each. Results accumulate in <code>runs/</code>. Free under 1 TB.</p>
+      <p><strong>Mounted in <code>attempt</code> and <code>grade_answer</code> only, never in the company.</strong> That is the anti-cheating line.</p></div>
+    <div class="card"><span class="label">Images</span><h3>Cached after the first pull</h3>
+      <p>A company image took about 3.5 minutes the first time and under a second after that. Each company's data is built into its image.</p></div>
+    <div class="card"><span class="label">Container disk</span><h3>Gone with the container</h3>
+      <p>Whatever the agent writes inside the company vanishes when the sandbox is deleted, so every attempt starts clean.</p></div>
+    <div class="card"><span class="label">Secret · apexrl-judge</span><h3>The Sarvam key</h3>
+      <p>Encrypted at Modal. It becomes environment variables only in containers whose function asks for it: <code>attempt</code> and <code>grade_answer</code>. The company gets only harmless IDs such as <code>WORLD_TASK_ID</code>.</p></div>
+  </div>
+  <p class="prose">Why the key must stay out of the company: the agent runs as administrator there. If the key were inside, one <code>env</code> command would print it into the transcript, and from there into training data and logs. With internet it could also be sent out. Here neither is possible.</p>
+</section>
+
+<section id="fresh">
+  <h2>Companies, tasks and attempts: a fresh sandbox every time</h2>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  IMG["Company image<br/>1 of 31 · data built in"] --> T1["Task<br/>seed files + question + rubric"]
+  IMG --> T2["Another task<br/>on the same company"]
+  T1 --> A1["Attempt 1<br/>fresh sandbox"]
+  T1 --> A2["Attempt 2<br/>fresh sandbox"]
+  T1 --> A8["… Attempt 8<br/>fresh sandbox"]
+</pre>
+  </div>
+  <ul class="plain">
+    <li>31 companies, each a Docker image with its data built in. A task is one company plus that task's seed files, a question and a rubric: about 8 tasks per company.</li>
+    <li>Every attempt gets a brand-new sandbox, including the 8 attempts on the same task in training. Same image plus same seed files means an identical starting point.</li>
+    <li><strong>Why it matters for GRPO.</strong> GRPO scores each attempt against the average of its siblings. With identical starts, "better than siblings" means better choices by the model, not a luckier start. And nothing one attempt does, such as deleting a file or sending an email, can leak into another.</li>
+  </ul>
+</section>
+
+<section id="grading">
+  <h2>After the attempt: how grading works</h2>
+  <ol class="steps">
+    <li>The company is already deleted. Our 200 tasks are graded on the answer text alone, not on the company's final state.</li>
+    <li>A grader container starts from Mercor's verifier image and copies that task's rubric from the volume. A typical rubric line: "states the score for SkyLink is 17".</li>
+    <li>Mercor's <code>grade.py</code> asks the DeepSeek judge about each line, with v1.1's judge prompt: pass or fail, with a written reason.</li>
+    <li>The task's formula combines the lines into a reward between 0 and 1.</li>
+    <li><strong>The judge sees only the final answer</strong>, never the agent's tool calls.</li>
+  </ol>
+  <p class="prose">If grading itself fails (the judge times out, for example), the attempt gets no reward and is dropped from its group. It is never counted as a 0, because that would punish the model for our infrastructure.</p>
+</section>
+
+<section id="hacking">
+  <h2>Reward hacking and leaks: what they mean here, and how we check</h2>
+  <p class="prose"><strong>Reward hacking</strong> is the model finding a way to score high without doing the task. Frontier labs' published reports describe coding agents editing or special-casing tests to make them pass. RL optimises exactly the reward you give it, so any shortcut gets found eventually.</p>
+  <div class="wide">
+    <table>
+      <thead><tr><th>Shortcut</th><th>Status</th><th>Here</th><th>How we check</th></tr></thead>
+      <tbody>
+        <tr><td>Read the answer key</td><td><span class="chip ok">blocked</span></td><td>The volume never enters the company</td><td>Probe confirmed <code>/data</code>, <code>/tests</code> and <code>/solution</code> don't exist inside; worth repeating as a standing check</td></tr>
+        <tr><td>Persuade the judge ("mark this as pass")</td><td><span class="chip warn">not yet tested</span></td><td>The judge sees only the answer, and v1.1's judge prompt guards against it</td><td>Decision #16: an injection answer must score 0. Running that on 200 tasks costs about $1</td></tr>
+        <tr><td>List many guesses so one matches</td><td><span class="chip info">watch</span></td><td>The prompt asks for one answer per item; the judge prompt penalises lists of alternatives</td><td>Track answer length and hedging ("or", ranges) during training</td></tr>
+        <tr><td>Use the grading endpoint inside the company</td><td><span class="chip info">harmless here</span></td><td>The company image runs Mercor's runner, which has an open <code>/grade</code> endpoint (their code comment calls it a security boundary)</td><td>Our reward never comes from inside the company; only the answer text leaves it</td></tr>
+        <tr><td>Look answers up online</td><td><span class="chip ok">blocked</span></td><td>No internet inside the company (checked)</td><td>Scan transcripts for <code>curl</code>, <code>pip</code>, <code>urllib</code></td></tr>
+        <tr><td>Leak a key</td><td><span class="chip ok">blocked</span></td><td>No key inside the company</td><td>Run <code>env</code> inside a company: only the harmless IDs should show</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">Most checks are cheap. An automatic scan of every transcript for suspicious commands (<code>env</code>, <code>/proc</code>, <code>/app/runner</code>, <code>curl</code>, <code>pip</code>) costs nothing. Reading transcripts is where the subtle hacks show up, which is why it is a human job at every stage gate.</p>
+</section>
+
+<section id="tour">
+  <h2>Dashboard tour</h2>
+  <p class="prose">Do this while a run is live. Menu names may differ slightly in the current Modal UI. Ticks are remembered in this browser only.</p>
+  <p class="progress" id="tour-progress" aria-live="polite">0 of 6 done</p>
+  <ol class="tour" id="tour">
+    <li><input type="checkbox" id="tour-1"><label for="tour-1">Apps → apexrl-stage1, "ephemeral (detached)" → <code>attempt</code></label>
+      <p>This is the run. You'll see the 140 calls with status and duration, and about 20 live containers. Logs are sparse because our code prints little inside.</p></li>
+    <li><input type="checkbox" id="tour-2"><label for="tour-2">Same app → <code>grade_answer</code></label>
+      <p>Calls appear as attempts finish, typically 4–11 s each.</p></li>
+    <li><input type="checkbox" id="tour-3"><label for="tour-3">Apps → apexrl-stage1, "deployed" → Sandboxes</label>
+      <p>The live companies. Open one: its image and its CPU and memory graph. Expect a spike of about 1.7 GB during boot, then flat. Its logs are nearly empty because the boot script writes to a file inside the company.</p></li>
+    <li><input type="checkbox" id="tour-4"><label for="tour-4">Storage → Volumes → apexrl-data</label>
+      <p>Open <code>apex-agents-1-1/&lt;any task&gt;/tests/grading_config.json</code> to see a real rubric and the judge prompt. Watch <code>runs/stage1-proxy/</code> fill up.</p></li>
+    <li><input type="checkbox" id="tour-5"><label for="tour-5">Secrets → apexrl-judge</label>
+      <p>Names only; values stay hidden.</p></li>
+    <li><input type="checkbox" id="tour-6"><label for="tour-6">Usage and billing</label>
+      <p>This run's cost as it accrues, split by app.</p></li>
+  </ol>
+  <p class="prose">Two small code changes would make the dashboard more informative: one log line per turn from <code>attempt</code>, and the company's boot log sent to its sandbox log.</p>
+</section>
+
+<section id="code">
+  <h2>Where the code is</h2>
+  <div class="wide">
+    <table>
+      <thead><tr><th>What</th><th>File</th></tr></thead>
+      <tbody>
+        <tr><td>The two functions and the launch commands</td><td><code>stage1/modal_app.py</code></td></tr>
+        <tr><td>Creating, seeding, booting and commanding a company</td><td><code>src/apexrl/world.py</code></td></tr>
+        <tr><td>The three tools</td><td><code>src/apexrl/tools.py</code></td></tr>
+        <tr><td>The agent's instructions and the loop</td><td><code>src/apexrl/agent.py</code></td></tr>
+        <tr><td>Grading (shared by stage 0 and stage 1)</td><td><code>src/apexrl/grading.py</code></td></tr>
+        <tr><td>Mercor's grader</td><td>each task's <code>tests/grade.py</code> on the volume</td></tr>
+        <tr><td>Locked choices and costs</td><td><code>DECISIONS.md</code>, <code>KNOBS.md</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>apex-agents-rl · internal notes · written during stage 1a, November 2026.</footer>
+</div>
+
+<script>
+(function () {
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#tour input[type="checkbox"]'));
+  var out = document.getElementById('tour-progress');
+  var KEY = 'apexrl-modal-tour';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function render() {
+    var n = 0;
+    boxes.forEach(function (b) { b.closest('li').classList.toggle('done', b.checked); if (b.checked) n++; });
+    out.textContent = n + ' of ' + boxes.length + ' done';
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', function () {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
