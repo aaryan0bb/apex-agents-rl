@@ -1,0 +1,3822 @@
+{
+ "128-jr-1-f7f95d92": {
+  "split": "train",
+  "world_id": "world_bb003d66230d41f7a102d993c2646ba5",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "analyze-effect-of-anti-slapp-suit-against-bluelng-on-pre-sui-4b81f3b2": {
+  "split": "train",
+  "world_id": "world_ca56e174a3c54a108d3cd73e92beeb0e",
+  "domain": "law",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "law-433-ac-02-c26a646e": {
+  "split": "train",
+  "world_id": "world_48bc027e1b2f47a9946b13fcd72df2a8",
+  "domain": "law",
+  "n_criteria": 10,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.8,
+    "end": "text_reply",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.8,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.8,
+  "stand_in_mean": 0.8
+ },
+ "law-world-423-dm-04-1a9a5de6": {
+  "split": "train",
+  "world_id": "world_444990f2d95b430895c716e221ad486e",
+  "domain": "law",
+  "n_criteria": 8,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.875,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.875,
+  "stand_in_mean": 0.438
+ },
+ "law433-mk-01-ec4c48f7": {
+  "split": "train",
+  "world_id": "world_48bc027e1b2f47a9946b13fcd72df2a8",
+  "domain": "law",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "lawworld417-ab-01-c07832b1": {
+  "split": "train",
+  "world_id": "world_ddf7630e128b4a90b71e8d3a6c0d8713",
+  "domain": "law",
+  "n_criteria": 7,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "lawworld417-anb-04-06729721": {
+  "split": "train",
+  "world_id": "world_ddf7630e128b4a90b71e8d3a6c0d8713",
+  "domain": "law",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "lawworld417-as-02-b4b20204": {
+  "split": "train",
+  "world_id": "world_ddf7630e128b4a90b71e8d3a6c0d8713",
+  "domain": "law",
+  "n_criteria": 10,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.25
+ },
+ "lawworld417-as-03-343937d4": {
+  "split": "train",
+  "world_id": "world_ddf7630e128b4a90b71e8d3a6c0d8713",
+  "domain": "law",
+  "n_criteria": 7,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "lawworld417-ne-03-5f5862ef": {
+  "split": "train",
+  "world_id": "world_ddf7630e128b4a90b71e8d3a6c0d8713",
+  "domain": "law",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "lawworld417-ne-06-7d454c39": {
+  "split": "train",
+  "world_id": "world_ddf7630e128b4a90b71e8d3a6c0d8713",
+  "domain": "law",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "lawworld433-anb-01-5d12cf8d": {
+  "split": "train",
+  "world_id": "world_48bc027e1b2f47a9946b13fcd72df2a8",
+  "domain": "law",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "lawworld433-naf-01-8a2d1647": {
+  "split": "train",
+  "world_id": "world_48bc027e1b2f47a9946b13fcd72df2a8",
+  "domain": "law",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.2,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.2,
+  "stand_in_mean": 0.1
+ },
+ "shiva-task-01-world-129-fc919d98": {
+  "split": "train",
+  "world_id": "world_be480063c3c94e26a04a08b0fc64d8f3",
+  "domain": "management-consulting",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "sp-task-02-world-129-7c901287": {
+  "split": "train",
+  "world_id": "world_be480063c3c94e26a04a08b0fc64d8f3",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.75
+ },
+ "sp-task-03-world-129-13560b57": {
+  "split": "train",
+  "world_id": "world_be480063c3c94e26a04a08b0fc64d8f3",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "task-128-pj-04-a1434323": {
+  "split": "train",
+  "world_id": "world_bb003d66230d41f7a102d993c2646ba5",
+  "domain": "management-consulting",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "task-14-24dc5ca2": {
+  "split": "train",
+  "world_id": "world_be480063c3c94e26a04a08b0fc64d8f3",
+  "domain": "management-consulting",
+  "n_criteria": 9,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.6666666666666666,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.6666666666666666,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.6666666666666666,
+  "stand_in_mean": 0.667
+ },
+ "task-3uy1546e-ac21a454": {
+  "split": "train",
+  "world_id": "world_02ce2dd092de4afb9342b753b5f9026d",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.75
+ },
+ "task-4-c12de7ba": {
+  "split": "train",
+  "world_id": "world_be480063c3c94e26a04a08b0fc64d8f3",
+  "domain": "management-consulting",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "task-ncwq9a4b-87065bf9": {
+  "split": "train",
+  "world_id": "world_cedf628f472d456ab52e5355941589e3",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "task-o88f1452-c5369dfe": {
+  "split": "train",
+  "world_id": "world_be480063c3c94e26a04a08b0fc64d8f3",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "task-unc2be9c-em-ef98d006": {
+  "split": "train",
+  "world_id": "world_02ce2dd092de4afb9342b753b5f9026d",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.5
+ },
+ "task-world130-camillemoingeon-3-2f162fcc": {
+  "split": "train",
+  "world_id": "world_73291ebd4b294cb699fd768aa86cbe36",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.5
+ },
+ "task-world130-camillemoingeon-4-995235e6": {
+  "split": "train",
+  "world_id": "world_73291ebd4b294cb699fd768aa86cbe36",
+  "domain": "management-consulting",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "task-ymtecb81-c206b308": {
+  "split": "train",
+  "world_id": "world_f830dafda9244f8eb358dc389b0b2b94",
+  "domain": "law",
+  "n_criteria": 10,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.8,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.4,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.8,
+  "stand_in_mean": 0.6
+ },
+ "taskworld130-camillemoingeon-5-0d2a857d": {
+  "split": "train",
+  "world_id": "world_73291ebd4b294cb699fd768aa86cbe36",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-128-nk-task-1-c49d8b70": {
+  "split": "train",
+  "world_id": "world_bb003d66230d41f7a102d993c2646ba5",
+  "domain": "management-consulting",
+  "n_criteria": 9,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-128-sf-task-2-7bab9d72": {
+  "split": "train",
+  "world_id": "world_bb003d66230d41f7a102d993c2646ba5",
+  "domain": "management-consulting",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.3333333333333333,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.667
+ },
+ "world-129-cy-task-3-2bcdc3db": {
+  "split": "train",
+  "world_id": "world_be480063c3c94e26a04a08b0fc64d8f3",
+  "domain": "management-consulting",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-129-cy-task-5-f9ad7ab3": {
+  "split": "train",
+  "world_id": "world_be480063c3c94e26a04a08b0fc64d8f3",
+  "domain": "management-consulting",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world-129-cy-task-6-13a7957a": {
+  "split": "train",
+  "world_id": "world_be480063c3c94e26a04a08b0fc64d8f3",
+  "domain": "management-consulting",
+  "n_criteria": 8,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.5
+ },
+ "world-131-jr-1-2930a41b": {
+  "split": "train",
+  "world_id": "world_9461094512de43bb9bd62db53b9d313f",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.3333333333333333,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.667
+ },
+ "world-131-mk-task-1-421d35da": {
+  "split": "train",
+  "world_id": "world_9461094512de43bb9bd62db53b9d313f",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-131-mk-task-3-cbb8798f": {
+  "split": "train",
+  "world_id": "world_9461094512de43bb9bd62db53b9d313f",
+  "domain": "management-consulting",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-131-mk-task-4-bd07e017": {
+  "split": "train",
+  "world_id": "world_9461094512de43bb9bd62db53b9d313f",
+  "domain": "management-consulting",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-133-el-task-03-4657445f": {
+  "split": "train",
+  "world_id": "world_02ce2dd092de4afb9342b753b5f9026d",
+  "domain": "management-consulting",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-133-nk-task-1-f0bbc839": {
+  "split": "train",
+  "world_id": "world_02ce2dd092de4afb9342b753b5f9026d",
+  "domain": "management-consulting",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-219-ae-task-4-af0bc0f9": {
+  "split": "train",
+  "world_id": "world_dab2734c80974d28ae9e2729488ddd40",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-221-hy-05-fa5120b0": {
+  "split": "train",
+  "world_id": "world_aad4f5dbec7d4b0a99a4a234528a03ce",
+  "domain": "investment-banking",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-223-ae-task-01-0e08a3d7": {
+  "split": "train",
+  "world_id": "world_8cbe51a9ad3d41448bf9b97b68e5fbb2",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world-418-apa-01-a9e837e3": {
+  "split": "train",
+  "world_id": "world_ca56e174a3c54a108d3cd73e92beeb0e",
+  "domain": "law",
+  "n_criteria": 10,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-420-lb-02-d6b33bef": {
+  "split": "train",
+  "world_id": "world_c33159dadd454abebd86ba1088e679cf",
+  "domain": "law",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world-420-lb-03-6e37bd28": {
+  "split": "train",
+  "world_id": "world_c33159dadd454abebd86ba1088e679cf",
+  "domain": "law",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "text_reply",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.8,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.9
+ },
+ "world-420-lb-06-4c9d88b3": {
+  "split": "train",
+  "world_id": "world_c33159dadd454abebd86ba1088e679cf",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world-420-zt-02-e3d12861": {
+  "split": "train",
+  "world_id": "world_c33159dadd454abebd86ba1088e679cf",
+  "domain": "law",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-421-anb-02-2da2824a": {
+  "split": "train",
+  "world_id": "world_8aa2e6c2d7494113bbf087a9f7490810",
+  "domain": "law",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world-421-oo-01-9398ad52": {
+  "split": "train",
+  "world_id": "world_8aa2e6c2d7494113bbf087a9f7490810",
+  "domain": "law",
+  "n_criteria": 10,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.8,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.7,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.8,
+  "stand_in_mean": 0.75
+ },
+ "world112-1-task05-na-cf44bbb8": {
+  "split": "train",
+  "world_id": "world_d02cab1bcf2c428c9d45e6b1d5150b52",
+  "domain": "management-consulting",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": null,
+    "end": null,
+    "error": "infra: TimeoutError(\"world not ready after 600s: tail: cannot open '/logs/world/boot.log' for reading: No such file or d"
+   },
+   "run2_30turns_v1": {
+    "reward": 0.6666666666666666,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.6666666666666666,
+  "stand_in_mean": 0.667
+ },
+ "world112-1-tk-04-b26de1cb": {
+  "split": "train",
+  "world_id": "world_d02cab1bcf2c428c9d45e6b1d5150b52",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": null,
+    "end": null,
+    "error": "infra: TimeoutError('world not ready after 600s: ')"
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.5
+ },
+ "world126-efa-01-9bf2f9d9": {
+  "split": "train",
+  "world_id": "world_cedf628f472d456ab52e5355941589e3",
+  "domain": "management-consulting",
+  "n_criteria": 10,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world126-efa-04-bbf2e15f": {
+  "split": "train",
+  "world_id": "world_cedf628f472d456ab52e5355941589e3",
+  "domain": "management-consulting",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world126-efa-05-501b62f6": {
+  "split": "train",
+  "world_id": "world_cedf628f472d456ab52e5355941589e3",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world126-jd-04-dc4fd808": {
+  "split": "train",
+  "world_id": "world_cedf628f472d456ab52e5355941589e3",
+  "domain": "management-consulting",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world126-tk-04-f9002145": {
+  "split": "train",
+  "world_id": "world_cedf628f472d456ab52e5355941589e3",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.75
+ },
+ "world130-al-zhoheir-hajim-04-f7f9a788": {
+  "split": "train",
+  "world_id": "world_73291ebd4b294cb699fd768aa86cbe36",
+  "domain": "management-consulting",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world130-al-zhoheir-hajim-3-6f313e08": {
+  "split": "train",
+  "world_id": "world_73291ebd4b294cb699fd768aa86cbe36",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.3333333333333333,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.3333333333333333,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.3333333333333333,
+  "stand_in_mean": 0.333
+ },
+ "world130-ho-08-991a7efc": {
+  "split": "train",
+  "world_id": "world_73291ebd4b294cb699fd768aa86cbe36",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world131-dv-03-152afeb3": {
+  "split": "train",
+  "world_id": "world_9461094512de43bb9bd62db53b9d313f",
+  "domain": "management-consulting",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world131-dv-05-591f7fcf": {
+  "split": "train",
+  "world_id": "world_9461094512de43bb9bd62db53b9d313f",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.25
+ },
+ "world131-md-01-28df6b25": {
+  "split": "train",
+  "world_id": "world_9461094512de43bb9bd62db53b9d313f",
+  "domain": "management-consulting",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.75
+ },
+ "world132-da-task03-3db0b339": {
+  "split": "train",
+  "world_id": "world_0ab16d4266bd4232b20d1d3004850644",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world132-da-task05-a025ddde": {
+  "split": "train",
+  "world_id": "world_0ab16d4266bd4232b20d1d3004850644",
+  "domain": "management-consulting",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world132-da-task07-d7bf24d6": {
+  "split": "train",
+  "world_id": "world_0ab16d4266bd4232b20d1d3004850644",
+  "domain": "management-consulting",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world132-da-task08-15096439": {
+  "split": "train",
+  "world_id": "world_0ab16d4266bd4232b20d1d3004850644",
+  "domain": "management-consulting",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world132-pm-task03-e3766de4": {
+  "split": "train",
+  "world_id": "world_0ab16d4266bd4232b20d1d3004850644",
+  "domain": "management-consulting",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world132-pm-task04-7cc783d8": {
+  "split": "train",
+  "world_id": "world_0ab16d4266bd4232b20d1d3004850644",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.16666666666666666,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.16666666666666666,
+  "stand_in_mean": 0.083
+ },
+ "world132-pm-task07-b206dfe1": {
+  "split": "train",
+  "world_id": "world_0ab16d4266bd4232b20d1d3004850644",
+  "domain": "management-consulting",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.6666666666666666,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.6666666666666666,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.6666666666666666,
+  "stand_in_mean": 0.667
+ },
+ "world132-sf-task03-d7ca6183": {
+  "split": "train",
+  "world_id": "world_0ab16d4266bd4232b20d1d3004850644",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world219-ff-task2-8e52be5a": {
+  "split": "train",
+  "world_id": "world_dab2734c80974d28ae9e2729488ddd40",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world219-oa-task1-318342af": {
+  "split": "train",
+  "world_id": "world_dab2734c80974d28ae9e2729488ddd40",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world219-seed-task-04-559be363": {
+  "split": "train",
+  "world_id": "world_dab2734c80974d28ae9e2729488ddd40",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world219-tg-01-8c93245b": {
+  "split": "train",
+  "world_id": "world_dab2734c80974d28ae9e2729488ddd40",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world219-tg-04-d08a16f0": {
+  "split": "train",
+  "world_id": "world_dab2734c80974d28ae9e2729488ddd40",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world219-tg-05-9854aa2d": {
+  "split": "train",
+  "world_id": "world_dab2734c80974d28ae9e2729488ddd40",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world219-tg-06-45c556b3": {
+  "split": "train",
+  "world_id": "world_dab2734c80974d28ae9e2729488ddd40",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "text_reply",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world221-hy-01-e2ae04a7": {
+  "split": "train",
+  "world_id": "world_aad4f5dbec7d4b0a99a4a234528a03ce",
+  "domain": "investment-banking",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world221-oa-2-44073f52": {
+  "split": "train",
+  "world_id": "world_aad4f5dbec7d4b0a99a4a234528a03ce",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world221-oa-4-7d9c6888": {
+  "split": "train",
+  "world_id": "world_aad4f5dbec7d4b0a99a4a234528a03ce",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world221-oa-8-67be0af1": {
+  "split": "train",
+  "world_id": "world_aad4f5dbec7d4b0a99a4a234528a03ce",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world221-oa-9-f98a186a": {
+  "split": "train",
+  "world_id": "world_aad4f5dbec7d4b0a99a4a234528a03ce",
+  "domain": "investment-banking",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world221-tr-10-39f4923f": {
+  "split": "train",
+  "world_id": "world_aad4f5dbec7d4b0a99a4a234528a03ce",
+  "domain": "investment-banking",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.8333333333333334,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.917
+ },
+ "world223-av-01-abaf6982": {
+  "split": "train",
+  "world_id": "world_8cbe51a9ad3d41448bf9b97b68e5fbb2",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world223-av-03-5e929377": {
+  "split": "train",
+  "world_id": "world_8cbe51a9ad3d41448bf9b97b68e5fbb2",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world223-av-04-3397c759": {
+  "split": "train",
+  "world_id": "world_8cbe51a9ad3d41448bf9b97b68e5fbb2",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world223-es-05-e6fedd35": {
+  "split": "train",
+  "world_id": "world_8cbe51a9ad3d41448bf9b97b68e5fbb2",
+  "domain": "investment-banking",
+  "n_criteria": 7,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.2857142857142857,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.2857142857142857,
+  "stand_in_mean": 0.143
+ },
+ "world223-smn-02-088bee6c": {
+  "split": "train",
+  "world_id": "world_8cbe51a9ad3d41448bf9b97b68e5fbb2",
+  "domain": "investment-banking",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world223-smn-04-c38a392f": {
+  "split": "train",
+  "world_id": "world_8cbe51a9ad3d41448bf9b97b68e5fbb2",
+  "domain": "investment-banking",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world223-smn-05-b00d08c1": {
+  "split": "train",
+  "world_id": "world_8cbe51a9ad3d41448bf9b97b68e5fbb2",
+  "domain": "investment-banking",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world223-smn-08-a0a05e88": {
+  "split": "train",
+  "world_id": "world_8cbe51a9ad3d41448bf9b97b68e5fbb2",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world226-rm-02-08c62dec": {
+  "split": "train",
+  "world_id": "world_6773bae985ac499d8269e5b2ac837f05",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world226-rm-06-17f6c991": {
+  "split": "train",
+  "world_id": "world_6773bae985ac499d8269e5b2ac837f05",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world226-sk-task03-a0be269a": {
+  "split": "train",
+  "world_id": "world_6773bae985ac499d8269e5b2ac837f05",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world227-jz-task03-135a8483": {
+  "split": "train",
+  "world_id": "world_3d8830f685594021bd1dcec2d19f3246",
+  "domain": "investment-banking",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world227-sk-task03-8ad609bc": {
+  "split": "train",
+  "world_id": "world_3d8830f685594021bd1dcec2d19f3246",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world227-sk-task06-ad8e3628": {
+  "split": "train",
+  "world_id": "world_3d8830f685594021bd1dcec2d19f3246",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world227-sk-task07-d2f6c00c": {
+  "split": "train",
+  "world_id": "world_3d8830f685594021bd1dcec2d19f3246",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world227-sk-task08-b138d09f": {
+  "split": "train",
+  "world_id": "world_3d8830f685594021bd1dcec2d19f3246",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world227-tg-02-04c3b6c7": {
+  "split": "train",
+  "world_id": "world_3d8830f685594021bd1dcec2d19f3246",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world227-tg-07-c2f84823": {
+  "split": "train",
+  "world_id": "world_3d8830f685594021bd1dcec2d19f3246",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world227-tg-08-58b05f68": {
+  "split": "train",
+  "world_id": "world_3d8830f685594021bd1dcec2d19f3246",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world228-ia-02-eae0b563": {
+  "split": "train",
+  "world_id": "world_4cc0a2905f154dd59dcdd6aca95ff9d5",
+  "domain": "investment-banking",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world228-jk-02-78243c40": {
+  "split": "train",
+  "world_id": "world_4cc0a2905f154dd59dcdd6aca95ff9d5",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world228-jp-01-9700a477": {
+  "split": "train",
+  "world_id": "world_4cc0a2905f154dd59dcdd6aca95ff9d5",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world228-jp-02-141aa009": {
+  "split": "train",
+  "world_id": "world_4cc0a2905f154dd59dcdd6aca95ff9d5",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world228-jp-05-8f936239": {
+  "split": "train",
+  "world_id": "world_4cc0a2905f154dd59dcdd6aca95ff9d5",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world228-sm-task04-2add8328": {
+  "split": "train",
+  "world_id": "world_4cc0a2905f154dd59dcdd6aca95ff9d5",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world228-sm-task06-148a274e": {
+  "split": "train",
+  "world_id": "world_4cc0a2905f154dd59dcdd6aca95ff9d5",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world228-sm-task08-11f60d76": {
+  "split": "train",
+  "world_id": "world_4cc0a2905f154dd59dcdd6aca95ff9d5",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world228-sm-task10-d0d1a118": {
+  "split": "train",
+  "world_id": "world_4cc0a2905f154dd59dcdd6aca95ff9d5",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world416-js-01-44b9046f": {
+  "split": "train",
+  "world_id": "world_f830dafda9244f8eb358dc389b0b2b94",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world416-js-02-029d3e95": {
+  "split": "train",
+  "world_id": "world_f830dafda9244f8eb358dc389b0b2b94",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world416-tk-02-9ff1dc24": {
+  "split": "train",
+  "world_id": "world_f830dafda9244f8eb358dc389b0b2b94",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world417-tg-03-83b4a9e2": {
+  "split": "train",
+  "world_id": "world_ddf7630e128b4a90b71e8d3a6c0d8713",
+  "domain": "law",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world417-ts-04-ba4d7322": {
+  "split": "train",
+  "world_id": "world_ddf7630e128b4a90b71e8d3a6c0d8713",
+  "domain": "law",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world418-ek-01-13050e0a": {
+  "split": "train",
+  "world_id": "world_ca56e174a3c54a108d3cd73e92beeb0e",
+  "domain": "law",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world418-tk-01-50b3b6a8": {
+  "split": "train",
+  "world_id": "world_ca56e174a3c54a108d3cd73e92beeb0e",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world418-tk-02-8ca3247c": {
+  "split": "train",
+  "world_id": "world_ca56e174a3c54a108d3cd73e92beeb0e",
+  "domain": "law",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world418-tk-03-c03b8f6a": {
+  "split": "train",
+  "world_id": "world_ca56e174a3c54a108d3cd73e92beeb0e",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.25
+ },
+ "world420-am-02-0e29a58c": {
+  "split": "train",
+  "world_id": "world_c33159dadd454abebd86ba1088e679cf",
+  "domain": "law",
+  "n_criteria": 1,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world420-sf-02-a71743f3": {
+  "split": "train",
+  "world_id": "world_c33159dadd454abebd86ba1088e679cf",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.5
+ },
+ "world421-ap-02-930732dc": {
+  "split": "train",
+  "world_id": "world_8aa2e6c2d7494113bbf087a9f7490810",
+  "domain": "law",
+  "n_criteria": 9,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.8888888888888888,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.8888888888888888,
+  "stand_in_mean": 0.444
+ },
+ "world421-el-03-abf41e5b": {
+  "split": "train",
+  "world_id": "world_8aa2e6c2d7494113bbf087a9f7490810",
+  "domain": "law",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world421-oo-02-13543200": {
+  "split": "train",
+  "world_id": "world_8aa2e6c2d7494113bbf087a9f7490810",
+  "domain": "law",
+  "n_criteria": 10,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.8,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.9
+ },
+ "world421-tg-02-f7dea046": {
+  "split": "train",
+  "world_id": "world_8aa2e6c2d7494113bbf087a9f7490810",
+  "domain": "law",
+  "n_criteria": 11,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.9090909090909091,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.8181818181818182,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.9090909090909091,
+  "stand_in_mean": 0.864
+ },
+ "world421-tg-03-860d1b66": {
+  "split": "train",
+  "world_id": "world_8aa2e6c2d7494113bbf087a9f7490810",
+  "domain": "law",
+  "n_criteria": 9,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.4444444444444444,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.6666666666666666,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.6666666666666666,
+  "stand_in_mean": 0.556
+ },
+ "world423-dpm-01-178fcb61": {
+  "split": "train",
+  "world_id": "world_444990f2d95b430895c716e221ad486e",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world423-dpm-02-4263f118": {
+  "split": "train",
+  "world_id": "world_444990f2d95b430895c716e221ad486e",
+  "domain": "law",
+  "n_criteria": 4,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.5
+ },
+ "world423-js-01-9efac80a": {
+  "split": "train",
+  "world_id": "world_444990f2d95b430895c716e221ad486e",
+  "domain": "law",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world423-js-02-28821806": {
+  "split": "train",
+  "world_id": "world_444990f2d95b430895c716e221ad486e",
+  "domain": "law",
+  "n_criteria": 9,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5555555555555556,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.5555555555555556,
+  "stand_in_mean": 0.278
+ },
+ "world423-js-03-ee6e557e": {
+  "split": "train",
+  "world_id": "world_444990f2d95b430895c716e221ad486e",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.75
+ },
+ "world425-tas-01-82e745dd": {
+  "split": "train",
+  "world_id": "world_a52c1271b072453383ffe7e216e33d0c",
+  "domain": "law",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world431-amk-01-5840c72a": {
+  "split": "train",
+  "world_id": "world_87ba2a78e0ed40399f77d57db40ce7ff",
+  "domain": "law",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world431-amk-02-78a4d3ea": {
+  "split": "train",
+  "world_id": "world_87ba2a78e0ed40399f77d57db40ce7ff",
+  "domain": "law",
+  "n_criteria": 5,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.8,
+    "end": "text_reply",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.8,
+  "stand_in_mean": 0.4
+ },
+ "world431-avk-01-4e761f5b": {
+  "split": "train",
+  "world_id": "world_87ba2a78e0ed40399f77d57db40ce7ff",
+  "domain": "law",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.25
+ },
+ "world431-dm-01-b4b1d7a0": {
+  "split": "train",
+  "world_id": "world_87ba2a78e0ed40399f77d57db40ce7ff",
+  "domain": "law",
+  "n_criteria": 3,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.5
+ },
+ "world431-jcf-01-3d85cec9": {
+  "split": "train",
+  "world_id": "world_87ba2a78e0ed40399f77d57db40ce7ff",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world433-js-04-b2ea95d5": {
+  "split": "train",
+  "world_id": "world_48bc027e1b2f47a9946b13fcd72df2a8",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 0.75
+ },
+ "world433-js-05-bc0d94bf": {
+  "split": "train",
+  "world_id": "world_48bc027e1b2f47a9946b13fcd72df2a8",
+  "domain": "law",
+  "n_criteria": 6,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world433-sg-01-a23ecfdf": {
+  "split": "train",
+  "world_id": "world_48bc027e1b2f47a9946b13fcd72df2a8",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run1_20turns_v0": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   },
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "cw134-aditi-01-6914a79e": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 8,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.625,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.625,
+  "stand_in_mean": 0.625
+ },
+ "cw134-aditi-03-64426b4e": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.5
+ },
+ "sp-task-01-world-135-840af889": {
+  "split": "held_out",
+  "world_id": "world_ea7d8cd8fb8c4da2bc0fdbfe83984963",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "sp-task-02-wold-135-8429838a": {
+  "split": "held_out",
+  "world_id": "world_ea7d8cd8fb8c4da2bc0fdbfe83984963",
+  "domain": "management-consulting",
+  "n_criteria": 9,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "sp-task-03-world-135-8617355f": {
+  "split": "held_out",
+  "world_id": "world_ea7d8cd8fb8c4da2bc0fdbfe83984963",
+  "domain": "management-consulting",
+  "n_criteria": 3,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "sp-task-07-world-135-0a861743": {
+  "split": "held_out",
+  "world_id": "world_ea7d8cd8fb8c4da2bc0fdbfe83984963",
+  "domain": "management-consulting",
+  "n_criteria": 4,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "task-w135-camille-moingeon-4-1cf93f93": {
+  "split": "held_out",
+  "world_id": "world_ea7d8cd8fb8c4da2bc0fdbfe83984963",
+  "domain": "management-consulting",
+  "n_criteria": 7,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "task-w135-camille-moingeon-5-91534276": {
+  "split": "held_out",
+  "world_id": "world_ea7d8cd8fb8c4da2bc0fdbfe83984963",
+  "domain": "management-consulting",
+  "n_criteria": 4,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "task-w135-camille-moingeon-6-98904e4b": {
+  "split": "held_out",
+  "world_id": "world_ea7d8cd8fb8c4da2bc0fdbfe83984963",
+  "domain": "management-consulting",
+  "n_criteria": 3,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "w127-ah-task-7-d04aba36": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 10,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "w134-nancy-task-07-5f476e2b": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.5,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.5,
+  "stand_in_mean": 0.5
+ },
+ "w134-nancy-task-09-98c5b529": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "w134-nancy-task-10-1bb0218b": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-127-ah-task-2-fe2ade3d": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 8,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-127-am-task-02-ec3c5eb0": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-127-hlv-task-01-37bd2041": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 7,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-127-hlv-task-03-de0803e6": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-127-hlv-task-04-31c097b3": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 10,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-127-tj-task-1-0-078e2b30": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-127-tj-task-2-0-2a1410cf": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 4,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "text_reply",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-127-tj-task-4-0-bbc81ebc": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-134-nancy-task-02-3f38c565": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-134-nancy-task-04-7fbb9e35": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 7,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-134-nancy-task-05-2aa85715": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-134-rg-03-92e95834": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-134-rg-04-4498da8f": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-134-rg-05-0b032d90": {
+  "split": "held_out",
+  "world_id": "world_cfb73f3e7c6c4f8a85b2749d0ecf6e85",
+  "domain": "management-consulting",
+  "n_criteria": 3,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": true,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-135-cd-01-e5cc5e24": {
+  "split": "held_out",
+  "world_id": "world_ea7d8cd8fb8c4da2bc0fdbfe83984963",
+  "domain": "management-consulting",
+  "n_criteria": 3,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.3333333333333333,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.3333333333333333,
+  "stand_in_mean": 0.333
+ },
+ "world-225-je-01-70449b2d": {
+  "split": "held_out",
+  "world_id": "world_48c823b39afa48f5840b50ce105a4af2",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-225-je-06-d1f7e2bc": {
+  "split": "held_out",
+  "world_id": "world_48c823b39afa48f5840b50ce105a4af2",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world-415-cd-02-c04aeb09": {
+  "split": "held_out",
+  "world_id": "world_a922ae91ac0f4a1d8ecbb6e35c01e9e5",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world-419-um-01-ddd3e22e": {
+  "split": "held_out",
+  "world_id": "world_441a2d9762bb414698e0b18d292b87e0",
+  "domain": "law",
+  "n_criteria": 10,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.8,
+    "end": "text_reply",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.8,
+  "stand_in_mean": 0.8
+ },
+ "world127-ak-task03-09619393": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 10,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world127-am-task03-cab85eb0": {
+  "split": "held_out",
+  "world_id": "world_078a3672973d4f44b412fd9e006a77a2",
+  "domain": "management-consulting",
+  "n_criteria": 6,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world224-hs-05-f8ba862f": {
+  "split": "held_out",
+  "world_id": "world_a957c01e08e340899f314d5235e559e2",
+  "domain": "investment-banking",
+  "n_criteria": 4,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world224-hs-09-56aefeb6": {
+  "split": "held_out",
+  "world_id": "world_a957c01e08e340899f314d5235e559e2",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world224-os-task02-a3a73f46": {
+  "split": "held_out",
+  "world_id": "world_a957c01e08e340899f314d5235e559e2",
+  "domain": "investment-banking",
+  "n_criteria": 4,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world224-os-task04-c5d0e9d7": {
+  "split": "held_out",
+  "world_id": "world_a957c01e08e340899f314d5235e559e2",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "text_reply",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world224-os-task05-16446237": {
+  "split": "held_out",
+  "world_id": "world_a957c01e08e340899f314d5235e559e2",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world224-sk-task01-f8b6f40d": {
+  "split": "held_out",
+  "world_id": "world_a957c01e08e340899f314d5235e559e2",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world224-sk-task03-dfcbb713": {
+  "split": "held_out",
+  "world_id": "world_a957c01e08e340899f314d5235e559e2",
+  "domain": "investment-banking",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world225-av-02-55d8f94f": {
+  "split": "held_out",
+  "world_id": "world_48c823b39afa48f5840b50ce105a4af2",
+  "domain": "investment-banking",
+  "n_criteria": 5,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world225-dk-01-013dab88": {
+  "split": "held_out",
+  "world_id": "world_48c823b39afa48f5840b50ce105a4af2",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world225-dk-02-1f9714bb": {
+  "split": "held_out",
+  "world_id": "world_48c823b39afa48f5840b50ce105a4af2",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world225-mb-03-9e4a1b17": {
+  "split": "held_out",
+  "world_id": "world_48c823b39afa48f5840b50ce105a4af2",
+  "domain": "investment-banking",
+  "n_criteria": 3,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world225-nb-04-ad89d7af": {
+  "split": "held_out",
+  "world_id": "world_48c823b39afa48f5840b50ce105a4af2",
+  "domain": "investment-banking",
+  "n_criteria": 4,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world225-rl-task02-56fc4617": {
+  "split": "held_out",
+  "world_id": "world_48c823b39afa48f5840b50ce105a4af2",
+  "domain": "investment-banking",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world415-im-01-84006694": {
+  "split": "held_out",
+  "world_id": "world_a922ae91ac0f4a1d8ecbb6e35c01e9e5",
+  "domain": "law",
+  "n_criteria": 5,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.8,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.8,
+  "stand_in_mean": 0.8
+ },
+ "world419-ah-02-1a47e5fd": {
+  "split": "held_out",
+  "world_id": "world_441a2d9762bb414698e0b18d292b87e0",
+  "domain": "law",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world419-ah-03-79e0977c": {
+  "split": "held_out",
+  "world_id": "world_441a2d9762bb414698e0b18d292b87e0",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world419-um-04-d0f9f0ee": {
+  "split": "held_out",
+  "world_id": "world_441a2d9762bb414698e0b18d292b87e0",
+  "domain": "law",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world434-ah-01-f0eb6d9f": {
+  "split": "held_out",
+  "world_id": "world_e3c8082e4c0b470da509eb339bb1538d",
+  "domain": "law",
+  "n_criteria": 2,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 1.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 1.0,
+  "stand_in_mean": 1.0
+ },
+ "world434-ah-05-0ad4be07": {
+  "split": "held_out",
+  "world_id": "world_e3c8082e4c0b470da509eb339bb1538d",
+  "domain": "law",
+  "n_criteria": 1,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "reply_truncated",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world434-js-03-306ae67e": {
+  "split": "held_out",
+  "world_id": "world_e3c8082e4c0b470da509eb339bb1538d",
+  "domain": "law",
+  "n_criteria": 3,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "submitted",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ },
+ "world434-js-04-2212abef": {
+  "split": "held_out",
+  "world_id": "world_e3c8082e4c0b470da509eb339bb1538d",
+  "domain": "law",
+  "n_criteria": 4,
+  "stand_in": {
+   "run2_30turns_v1": {
+    "reward": 0.0,
+    "end": "max_turns",
+    "error": null
+   }
+  },
+  "image_task": false,
+  "stand_in_best": 0.0,
+  "stand_in_mean": 0.0
+ }
+}
