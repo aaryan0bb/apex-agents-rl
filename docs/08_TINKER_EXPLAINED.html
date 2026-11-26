@@ -1,0 +1,536 @@
+<title>APEX RL on Tinker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: same system as 07_MODAL_EXPLAINED (one ~70ch reading column, wide bands for diagrams and tables, a section index). Accent shifted to teal so the two pages are told apart. */
+:root {
+  --bg: #f5f8f8;
+  --surface: #ffffff;
+  --ink: #15212a;
+  --muted: #53636e;
+  --line: #d6dfe2;
+  --accent: #0f7a78;
+  --accent-soft: #e0f1f0;
+  --ok: #1d7a4d;      --ok-soft: #e3f3ea;
+  --warn: #9a5b00;    --warn-soft: #fbeed6;
+  --info: #3b4a63;    --info-soft: #e9edf3;
+  --code-bg: #ecf1f2;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1517; --surface: #152023; --ink: #e3ebec; --muted: #98a9ae; --line: #283a3f;
+    --accent: #5fd0c8; --accent-soft: #143331;
+    --ok: #6fd4a0; --ok-soft: #133024; --warn: #f2b65c; --warn-soft: #362712; --info: #b8c4d6; --info-soft: #222c3a;
+    --code-bg: #1b2a2e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1517; --surface: #152023; --ink: #e3ebec; --muted: #98a9ae; --line: #283a3f;
+  --accent: #5fd0c8; --accent-soft: #143331;
+  --ok: #6fd4a0; --ok-soft: #133024; --warn: #f2b65c; --warn-soft: #362712; --info: #b8c4d6; --info-soft: #222c3a;
+  --code-bg: #1b2a2e; color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 1040px; margin: 0 auto; padding-block: 40px 80px;
+        padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+        display: grid; gap: 56px; }
+.prose { max-width: 70ch; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p, ul, ol { margin: 0; }
+section { display: grid; gap: 18px; scroll-margin-top: 16px; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.hero { display: grid; gap: 16px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 500; }
+
+nav.index { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 14px; }
+nav.index ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 20px; }
+nav.index a { text-decoration: none; color: var(--ink); font-size: 0.93rem; }
+nav.index a span { font-family: var(--mono); color: var(--muted); margin-right: 8px; font-size: 0.8rem; }
+nav.index a:hover { color: var(--accent); }
+
+.wide { overflow-x: auto; min-width: 0; }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; overflow-x: auto; min-width: 0; }
+.diagram pre.mermaid { margin: 0; background: transparent; font-family: var(--body); }
+pre.tokens { margin: 0; font-family: var(--mono); font-size: 0.82rem; line-height: 1.55; white-space: pre; color: var(--ink); }
+.caption { font-size: 0.85rem; color: var(--muted); max-width: 78ch; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; min-width: 620px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-weight: 600; }
+td ul { padding-left: 18px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.small { min-width: 420px; }
+
+.key { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 14px 18px; border-radius: 0 8px 8px 0; max-width: 70ch; }
+.key strong { display: block; font-family: var(--display); margin-bottom: 4px; }
+
+.math { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; max-width: 70ch; display: grid; gap: 8px; }
+.math .f { font-family: var(--mono); font-size: 0.95rem; overflow-x: auto; white-space: nowrap; }
+.math p { font-size: 0.93rem; color: var(--muted); }
+
+ol.steps { padding-left: 22px; display: grid; gap: 8px; max-width: 70ch; }
+ul.plain { padding-left: 20px; display: grid; gap: 6px; max-width: 70ch; }
+
+.chip { display: inline-block; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+        padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chip.ok { color: var(--ok); background: var(--ok-soft); }
+.chip.warn { color: var(--warn); background: var(--warn-soft); }
+.chip.info { color: var(--info); background: var(--info-soft); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card p { font-size: 0.93rem; color: var(--muted); }
+.card .label { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.tour { list-style: none; padding: 0; display: grid; gap: 10px; max-width: 78ch; }
+.tour li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+.tour input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); grid-row: span 2; }
+.tour label { font-weight: 600; cursor: pointer; }
+.tour p { grid-column: 2; font-size: 0.93rem; color: var(--muted); }
+.tour li.done label { color: var(--muted); text-decoration: line-through; }
+.progress { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media (max-width: 480px) { body { font-size: 15px; } .page { gap: 44px; } }
+</style>
+
+<div class="page">
+
+<header class="hero">
+  <span class="eyebrow">apex-agents-rl · stages 1b → 3</span>
+  <h1>How the run works on Tinker</h1>
+  <p class="lede">What Tinker does that the Sarvam API did not, how one attempt travels from token IDs to a sandbox and back to a training example, what Tinker hides that raw GPUs would make you build, how to read its console, and how stage 3 will train.</p>
+  <div class="facts">
+    <span>Model <b>Nemotron-3.5-Lightning 30B-A3B</b></span>
+    <span>Adapter <b>LoRA rank 32</b></span>
+    <span>Prompt + 3 tools <b>956 tokens</b></span>
+    <span>Tinker call <b>median 3.1 s</b></span>
+    <span>Measured <b>≈ $0.045 per attempt</b></span>
+  </div>
+</header>
+
+<nav class="index" aria-label="Sections">
+  <ol>
+    <li><a href="#picture"><span>01</span>The picture</a></li>
+    <li><a href="#vocabulary"><span>02</span>Tinker's vocabulary</a></li>
+    <li><a href="#attempt"><span>03</span>One attempt, file by file</a></li>
+    <li><a href="#tito"><span>04</span>Token in, token out</a></li>
+    <li><a href="#hidden"><span>05</span>What Tinker hides</a></li>
+    <li><a href="#cache"><span>06</span>The prefix cache</a></li>
+    <li><a href="#console"><span>07</span>Reading the console</a></li>
+    <li><a href="#stage3"><span>08</span>Stage 3, step by step</a></li>
+    <li><a href="#why"><span>09</span>Why stages, why 4 × 8</a></li>
+    <li><a href="#code"><span>10</span>Where to read the code</a></li>
+  </ol>
+</nav>
+
+<section id="picture">
+  <h2>The whole run in one picture</h2>
+  <p class="prose">Modal still runs everything except the model: the driver, the company sandboxes and the grader. The model moved from Sarvam's API to Tinker, which holds the weights on its GPUs, samples from them and trains them.</p>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  subgraph LAP["Your laptop"]
+    CLI["modal run … stage2 / stage3<br/>launch and print progress"]
+  end
+  subgraph MODAL["Modal · CPU only"]
+    DRV["Driver function<br/>runs the cookbook loop<br/>holds the Tinker key"]
+    WLD["Sandbox: the company<br/>one per attempt · no internet"]
+    GRD["Function grade_answer<br/>Mercor's grader"]
+  end
+  subgraph TINKER["Tinker · GPUs"]
+    SMP["Sampler<br/>token IDs in → token IDs + log-probs out"]
+    TRN["Trainer<br/>forward_backward · optim_step"]
+    CKP[("Checkpoints<br/>LoRA weights · tinker:// paths")]
+  end
+  JDG["Sarvam · DeepSeek judge"]
+  CLI --> DRV
+  DRV -- "prompt token IDs" --> SMP
+  SMP -- "reply token IDs + log-prob of each" --> DRV
+  DRV -. "run command" .-> WLD
+  DRV -- "final answer" --> GRD
+  GRD -- "one question per rubric line" --> JDG
+  DRV -- "32 training examples per step · stage 3" --> TRN
+  TRN -- "save weights k+1" --> CKP
+  CKP -- "new sampler" --> SMP
+</pre>
+  </div>
+  <div class="key"><strong>What changed</strong>With GLM on Sarvam the driver sent text and got text back. With Tinker it sends token IDs and gets back token IDs plus the probability of every token it sampled, and those same weights can be trained. Training needs both. You can only raise the probability of a token you can name exactly.</div>
+</section>
+
+<section id="vocabulary">
+  <h2>Tinker's vocabulary, and where each piece lives here</h2>
+  <div class="wide">
+    <table>
+      <thead><tr><th>Term</th><th>What it is</th><th>In this project</th><th>In the console</th></tr></thead>
+      <tbody>
+        <tr><td>Session</td><td>One connection from a <code>ServiceClient</code>. Groups everything below it for metrics.</td><td>One per run we launched: four so far</td><td>Projects → Default project → Sessions</td></tr>
+        <tr><td>Training run</td><td>One <code>TrainingClient</code>: a LoRA adapter on a base model, with its optimizer state</td><td>Nemotron + LoRA rank 32. Created even when we only sample, because the sampler is made from it</td><td>Session page → training runs</td></tr>
+        <tr><td>Sampling client</td><td>Serves one saved set of weights</td><td>Made by <code>save_weights_and_get_sampling_client()</code></td><td>Session page → sampling clients</td></tr>
+        <tr><td>Checkpoint</td><td>Saved weights with a <code>tinker://</code> path. <em>Sampler weights</em> can be sampled; <em>state</em> also holds the optimizer, to resume training</td><td>One per run so far (the untouched LoRA). Stage 3 saves one per step</td><td>Training run → checkpoints</td></tr>
+        <tr><td><code>sample()</code></td><td>Prompt tokens → new tokens, with the log-probability of each</td><td>Every turn of every attempt</td><td>Prefill and generation tokens/s</td></tr>
+        <tr><td><code>forward()</code></td><td>Recomputes the log-probabilities of given tokens on the trainer. No learning</td><td>The sampler-vs-trainer check in 1b and in the fixed diagnostic</td><td>Training tokens/s</td></tr>
+        <tr><td><code>forward_backward()</code> + <code>optim_step()</code></td><td>Compute the loss and its gradient, then update the LoRA weights</td><td>Stage 3: once per step</td><td>Training utilization</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">A fresh LoRA adds nothing to the base model, so a sampler made from an untrained run behaves exactly like base Nemotron. That is how stages 1b and 2 measured the untrained model.</p>
+</section>
+
+<section id="attempt">
+  <h2>One attempt, file by file</h2>
+  <div class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant D as Driver loop · cookbook
+  participant S as Tinker sampler
+  participant E as ApexEnv + tools · our code
+  participant W as Company sandbox
+  participant G as grade_answer + judge
+  D->>E: start the attempt
+  E-->>D: system prompt + 3 tools + task as tokens
+  loop each turn, at most 30
+    D->>S: prompt token IDs
+    S-->>D: reply token IDs + log-prob of each
+    D->>E: step with the reply tokens
+    E->>E: parse tokens into a tool call
+    E->>W: run bash or python, about 1 s
+    W-->>E: output, at most 16,000 characters
+    E-->>D: next prompt = previous + exact reply + new tool-result tokens
+  end
+  E->>G: final answer
+  G-->>E: reward 0 to 1
+  D->>D: one training example: tokens, log-probs, mask, advantage
+</pre>
+  </div>
+  <div class="wide">
+    <table>
+      <thead><tr><th>Step</th><th>File and line</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td>Open a session</td><td><code>stage1/modal_app.py:132-136</code></td><td><code>ServiceClient</code> → LoRA training client, rank 32 → sampling client</td></tr>
+        <tr><td>Build the attempt</td><td><code>src/apexrl/tinker_env.py:112</code></td><td><code>make_env</code>: tools and system prompt rendered into Nemotron's chat format, 956 tokens</td></tr>
+        <tr><td>The loop</td><td><code>tinker_cookbook/rl/rollouts.py:155</code> → <code>rollout_runner.py:277</code></td><td><code>do_single_rollout</code>: ask the model, step the env, repeat until done</td></tr>
+        <tr><td>Sample</td><td><code>tinker_cookbook/completers.py:144</code></td><td><code>sampling_client.sample(prompt)</code> → tokens + log-probs</td></tr>
+        <tr><td>Run the tool</td><td><code>src/apexrl/tools.py:64</code> → <code>src/apexrl/world.py:99</code></td><td>The renderer parses the reply into a tool call; <code>sb.exec</code> runs it inside the company</td></tr>
+        <tr><td>Next prompt</td><td><code>src/apexrl/tinker_env.py:81-109</code></td><td>Append-only token history (section 04)</td></tr>
+        <tr><td>End and grade</td><td><code>src/apexrl/tools.py:129</code> → <code>tinker_env.py:123</code> → <code>src/apexrl/grading.py:20</code></td><td><code>submit_answer</code> stops the loop; <code>reward_fn</code> calls the grader</td></tr>
+        <tr><td>Training example</td><td><code>tinker_cookbook/rl/data_processing.py:117</code>, mask at <code>:253-256</code></td><td>One token sequence. Per token: sampler log-prob, advantage, mask (1 where the model wrote it, 0 for prompt and tool output)</td></tr>
+        <tr><td>Stage 3 adds</td><td><code>data_processing.py:24</code>, <code>rl/train.py:394-397</code>, <code>:1930</code>, <code>:2499</code></td><td>Advantages; <code>forward_backward</code> + <code>optim_step</code>; a new sampler; the whole loop is <code>do_sync_training</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">Cookbook paths are under <code>external/tinker-cookbook/</code>, pinned at commit 8bf7dd61.</p>
+</section>
+
+<section id="tito">
+  <h2>Token in, token out</h2>
+  <p class="prose">Training changes the probability of the exact tokens the model produced. Text can be cut into tokens in more than one way: "Chat" can be one token or "C" + "hat", and both decode to the same characters. The model sometimes samples an unusual split. Turning text back into tokens always gives the standard split, so it is not the reverse of decoding.</p>
+  <p class="prose">The cookbook rebuilt every prompt from messages. When that rebuilt history differed from what was sampled, it started a new training example and paid for the whole history again. In stage 2, <b>18 of 63 attempts</b> became 2–4 examples. The fix keeps the prompt as a list of token IDs that only ever grows:</p>
+  <div class="diagram">
+<pre class="tokens">
+turn 1 prompt   [system + tools + task]
+turn 1 reply                           [reply 1, token for token as sampled]
+turn 2 prompt   [system + tools + task][reply 1, as sampled][tool output 1]
+turn 2 reply                                                               [reply 2, as sampled]
+turn 3 prompt   [system + tools + task][reply 1][tool output 1][reply 2][tool output 2]
+  …
+training example = the final list · mask 1 on every reply · 0 on everything else
+</pre>
+  </div>
+  <p class="prose">Re-running the four worst tasks twice each with the fix gave <b>8 of 8 attempts as one example</b>, no fallbacks, and the sampler and trainer still agree exactly (KL 0). Mercor's harness keeps the same append-only token list.</p>
+  <div class="key"><strong>Say it in an interview</strong>"Token-in, token-out: never round-trip model output through text. Re-tokenizing is not the inverse of decoding."</div>
+</section>
+
+<section id="hidden">
+  <h2>What Tinker hides that raw GPUs would make you build</h2>
+  <div class="wide">
+    <table>
+      <thead><tr><th>Job</th><th>What it involves</th><th>Here it is</th><th>Learn it in the open</th></tr></thead>
+      <tbody>
+        <tr><td>Serve the model</td><td>Nemotron 30B in BF16 is about 60 GB of weights, split across GPUs. Each token is routed to a few of its many expert sub-networks</td><td><code>sample(...)</code></td><td>vLLM, SGLang</td></tr>
+        <tr><td>KV cache</td><td>Keep each token's attention keys and values so the next token does not recompute the whole prompt</td><td>hidden</td><td>vLLM's PagedAttention</td></tr>
+        <tr><td>Prefix cache</td><td>Reuse those keys and values across turns that start with the same tokens (section 06)</td><td><code>prompt_cache_hit_tokens</code></td><td>SGLang's RadixAttention</td></tr>
+        <tr><td>Batch many agents</td><td>64 attempts ask for a turn at random moments. Continuous batching packs them onto the GPUs together</td><td>hidden</td><td>vLLM's scheduler</td></tr>
+        <tr><td>Fit training in memory</td><td>A backward pass over a 62k-token attempt: activation checkpointing, sharding the model across GPUs</td><td><code>forward_backward(...)</code></td><td>PyTorch FSDP, Megatron, NeMo-RL</td></tr>
+        <tr><td>Sync weights</td><td>After each update the sampling engine must receive the new weights</td><td><code>save_weights_and_get_sampling_client()</code></td><td>verl, OpenRLHF, slime, SkyRL</td></tr>
+        <tr><td>Match sampler and trainer</td><td>Inference kernels and training kernels compute slightly different probabilities, so the importance ratio drifts from 1</td><td>we measured 0</td><td>Thinking Machines, "Defeating Nondeterminism in LLM Inference"</td></tr>
+        <tr><td>Avoid idle GPUs</td><td>Rented GPUs sit idle while agents run tools and wait for the judge. This is why Mercor ran fully async</td><td>per-token billing, so we run sync (#5)</td><td>Mercor's SkyRL recipe</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="key"><strong>What Tinker leaves to us</strong>The renderer (messages ↔ tokens), the environment, tools and sandbox, the token-exact history, the reward, advantages, batching and filtering, and logging. Stage 2's bug was in this layer, and this layer is what RL-environment work is.</div>
+</section>
+
+<section id="cache">
+  <h2>The prefix cache, in our numbers</h2>
+  <p class="prose">Every turn re-sends the whole conversation, so the tokens sent grow much faster than the conversation itself. A prefix cache keeps the attention keys and values from earlier prompts; a prompt that starts with the same tokens only computes its new tail. It only works on an exact token prefix, one more reason the history is append-only.</p>
+  <div class="wide">
+    <table class="small">
+      <thead><tr><th>Stage 2, 63 attempts</th><th class="num">Tokens</th></tr></thead>
+      <tbody>
+        <tr><td>Prompt tokens sent to Tinker, all turns</td><td class="num">11.9M</td></tr>
+        <tr><td>Of those, new (the final attempts' length)</td><td class="num">≈ 2.0M</td></tr>
+        <tr><td>Written by the model</td><td class="num">0.51M</td></tr>
+        <tr><td>Billed, if the cache hit ($0.0368 vs $0.184 per 1M)</td><td class="num">≈ $1.0</td></tr>
+        <tr><td>Billed, if it did not</td><td class="num">≈ $2.4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">Our cost model assumes a 90% hit rate. We have not recorded the actual hits: the completer returns <code>prompt_cache_hit_tokens</code> and our timing wrapper drops it. Stage 3's code will keep it. Until then, the billing page settles it.</p>
+</section>
+
+<section id="console">
+  <h2>Reading the Tinker console</h2>
+  <div class="diagram">
+<pre class="tokens">
+Organization
+ └ Project (Default)
+    └ Session ............ one per ServiceClient = one per run we launched
+       ├ Training run .... one LoRA on Nemotron, rank 32
+       │  └ Checkpoints .. saved weights, tinker:// paths, with expiry
+       └ Sampling clients  one per saved set of weights
+</pre>
+  </div>
+  <h3>Our four sessions, all from 26 November</h3>
+  <div class="wide">
+    <table>
+      <thead><tr><th>Session</th><th>What ran</th><th>Trainer work</th><th>Biggest number</th></tr></thead>
+      <tbody>
+        <tr><td>Stage 1b</td><td>4 attempts</td><td>One forward pass: the sampler-vs-trainer check</td><td>Training</td></tr>
+        <tr><td>Stage 2 baseline</td><td>64 attempts</td><td>None</td><td>Prefill, 11.9M tokens</td></tr>
+        <tr><td>Split diagnostic</td><td>8 attempts, old code</td><td>None</td><td>Prefill</td></tr>
+        <tr><td>Split diagnostic, fixed</td><td>8 attempts, new code</td><td>One forward pass: the check again</td><td>Training</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">This mapping comes from our code. Confirm it by the start times. Each session lists a training run that never took a gradient step: it exists only because the sampler is made from it.</p>
+  <h3>The panels</h3>
+  <div class="wide">
+    <table>
+      <thead><tr><th>Panel</th><th>What it shows</th><th>What to expect here</th></tr></thead>
+      <tbody>
+        <tr><td>Active sample requests</td><td>Requests waiting on Tinker right now, banded by weight version</td><td>Well under 64 in stage 2: most of the time an attempt is running a tool or waiting for the judge. In stage 3 the band changes colour after each update</td></tr>
+        <tr><td>Prefill tokens/s</td><td>Prompt tokens read, credited when each request starts</td><td>Spikes every turn because the whole conversation is re-sent</td></tr>
+        <tr><td>Generation tokens/s</td><td>Tokens the model writes</td><td>Small: 0.51M in all of stage 2</td></tr>
+        <tr><td>Training tokens/s, training utilization</td><td>Work on the trainer</td><td>Non-zero only in the two check sessions. In stage 3, one burst after each sampling phase, 15 times</td></tr>
+        <tr><td>Download Perfetto</td><td>Every request as a bar on a timeline, at fine resolution</td><td>Gaps between one attempt's bars are time spent outside Tinker (tools, sandbox, judge). This shows whether Tinker or our environment is the bottleneck</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Console tour</h3>
+  <p class="prose">Menu names may differ slightly in the current console. Ticks are remembered in this browser only.</p>
+  <p class="progress" id="tour-progress" aria-live="polite">0 of 6 done</p>
+  <ol class="tour" id="tour">
+    <li><input type="checkbox" id="tour-1"><label for="tour-1">Projects → Default project → Sessions</label>
+      <p>Find the four sessions from 26 November and match them to the table above by start time. The stage 2 one is the longest.</p></li>
+    <li><input type="checkbox" id="tour-2"><label for="tour-2">Stage 2 session → Session Metrics</label>
+      <p>Active sample requests stays well under 64. Prefill tokens/s dwarfs generation tokens/s.</p></li>
+    <li><input type="checkbox" id="tour-3"><label for="tour-3">Stage 1b or the fixed diagnostic → Session Metrics</label>
+      <p>Find the single training burst near the end: the forward pass that compared the trainer's probabilities with the sampler's.</p></li>
+    <li><input type="checkbox" id="tour-4"><label for="tour-4">Any session → its training run → Checkpoints</label>
+      <p>One sampler checkpoint each, with its <code>tinker://</code> path and expiry date.</p></li>
+    <li><input type="checkbox" id="tour-5"><label for="tour-5">Stage 2 session → Download Perfetto → open in ui.perfetto.dev</label>
+      <p>Each sampling request is a bar. Select one attempt's bars: the gaps between them are our sandbox, tools and judge.</p></li>
+    <li><input type="checkbox" id="tour-6"><label for="tour-6">Billing and usage</label>
+      <p>Stage 2's sampling should come to about $1.0 if the prefix cache hit, about $2.4 if it did not.</p></li>
+  </ol>
+</section>
+
+<section id="stage3">
+  <h2>Stage 3, step by step</h2>
+  <h3>Where the tasks go</h3>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart TD
+  A["240 APEX v1.1 tasks"] --> B["200 final-answer tasks<br/>40 need file outputs: dropped"]
+  B --> C["143 training · 23 companies"]
+  B --> H["57 held-out · 8 companies"]
+  C --> C2["140 pass stage 0 checks"]
+  H --> H2["55 pass stage 0 checks<br/>never trained on, never filtered"]
+  C2 --> P["82-task training pool<br/>GLM solved it at least once · no image tasks"]
+  C2 --> X["58 parked<br/>39 GLM never solved · 19 image tasks"]
+  P --> S2["Stage 2 probe<br/>16 tasks × 4 Nemotron attempts → 7 mixed<br/>pending: 8 more × 4"]
+  S2 --> S3["Stage 3 overfit set<br/>8 mixed tasks, one per company"]
+  P --> S4["Stage 4, if we go on<br/>all 82, 4 per step"]
+  H2 --> S5["Stage 5 eval<br/>base vs final · 3 passes each"]
+</pre>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="label">Group</span><h3>8 attempts at one task</h3><p>Siblings. Each is compared with the others, never with another task.</p></div>
+    <div class="card"><span class="label">Step</span><h3>4 groups = 32 attempts</h3><p>One weight update. The 8 here is attempts per task; the overfit set's 8 is tasks. Different 8s.</p></div>
+    <div class="card"><span class="label">Overfit set</span><h3>8 tasks, 15 steps</h3><p>4 of the 8 per step, rotating, so each task is practised 7–8 times. About 480 attempts, ≈ $20–25.</p></div>
+  </div>
+  <h3>One step</h3>
+  <ol class="steps">
+    <li><strong>Sample.</strong> Take 4 of the 8 tasks. Run 8 fresh attempts per task, each in a new sandbox, all on the current weights.</li>
+    <li><strong>Grade</strong> all 32.</li>
+    <li><strong>Advantage.</strong> Within each task, advantage = reward − the mean of its 8 attempts. A group where all 8 scored the same is dropped: its advantages are all 0. An attempt whose grading failed is dropped, not counted as 0.</li>
+    <li><strong>Update.</strong> One <code>forward_backward</code> with the importance-sampling loss, one <code>optim_step</code> (LR 1e-5, gradient clip 1.0).</li>
+    <li><strong>Refresh.</strong> Save the weights, make a new sampler on them, start the next step.</li>
+  </ol>
+  <div class="math">
+    <div class="f">advantage A = reward − mean(rewards of its 8 siblings)</div>
+    <p>Rewards [1, 1, 0.5, 0.5, 0, 0, 0, 0] have mean 0.375. Every token the two perfect attempts wrote gets A = +0.625, the half-right ones +0.125, the zeros −0.375.</p>
+    <div class="f">loss = − Σ over tokens the model wrote of  A × p_now(token) / p_sampled(token)</div>
+    <p>At the start of a step the weights are the ones that sampled, so the ratio is exactly 1 and each token's gradient is −A × ∇log p: raise every token of a better-than-average attempt, lower every token of a worse one, in proportion to A. Tokens the model did not write (prompt, tool output) have mask 0 and get no push.</p>
+  </div>
+  <h3>What happens to the other tasks</h3>
+  <div class="wide">
+    <table>
+      <thead><tr><th>Tasks</th><th>In stage 3</th><th>Later</th></tr></thead>
+      <tbody>
+        <tr><td>The other 74 in the pool</td><td>Unused</td><td>Stage 4 cycles through all 82, 4 per step; 30 steps give each task 1–2 visits</td></tr>
+        <tr><td>55 held-out</td><td>Never touched</td><td>Stage 5 only: base and final checkpoint, 3 passes each. 9 of the 55 are image tasks; DECISIONS #38 says ~45, so decide before stage 5 whether to also report the 46 without them</td></tr>
+        <tr><td>58 parked</td><td>Unused</td><td>Could come back once the model improves</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>What to watch</h3>
+  <ul class="plain">
+    <li><strong>Reward per task:</strong> 8 curves. This is the gate.</li>
+    <li><strong>Share of mixed groups</strong> each step. Falling because groups become all-1 is success; all-0 is failure.</li>
+    <li><strong>The plumbing stays perfect:</strong> 1 training example per attempt, 0 append-only fallbacks, sampler–trainer KL 0.</li>
+    <li><strong>Behaviour drift:</strong> turns, reply length, how attempts end, reply-cap hits.</li>
+    <li><strong>Reward hacking:</strong> hedged answers that list several options, answers given without opening any files. Read transcripts at steps 5, 10 and 15.</li>
+  </ul>
+</section>
+
+<section id="why">
+  <h2>Why stages, and why 4 × 8</h2>
+  <div class="cards">
+    <div class="card"><span class="label">Idea 1</span><h3>RL turns "sometimes" into "usually"</h3><p>It raises the probability of things the model already does now and then. A task the model never solves gives no example to push toward, so it teaches nothing and still costs money.</p></div>
+    <div class="card"><span class="label">Idea 2</span><h3>It learns from contrasts</h3><p>The only signal is how one attempt compares with its siblings on the same task. That needs several attempts per task and tasks in the "sometimes" zone.</p></div>
+    <div class="card"><span class="label">Idea 3</span><h3>Gates make failures readable</h3><p>A flat reward curve has a dozen possible causes. Each gate rules some out cheaply, so when something fails you know which layer broke.</p></div>
+  </div>
+  <h3>The ladder</h3>
+  <div class="wide">
+    <table>
+      <thead><tr><th>Stage</th><th>Question it answers</th><th>Failure it rules out</th><th class="num">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>0 · grader</td><td>Can the grader tell right from wrong?</td><td>Expert answer scoring 0, empty answer scoring 1, a noisy judge</td><td class="num">~$3</td></tr>
+        <tr><td>1 · harness</td><td>Can an agent use the tools and reach the data?</td><td>Broken tools, wrong paths, boot failures</td><td class="num">~$15–20</td></tr>
+        <tr><td>2 · baseline</td><td>Does this model ever succeed, and sometimes fail, on these tasks?</td><td>All-zero groups; model-specific plumbing bugs (we found one)</td><td class="num">~$4</td></tr>
+        <tr><td>3 · overfit</td><td>Can the loop raise reward on tasks it practises?</td><td>Wrong sign, wrong mask, stale sampler, bad learning rate</td><td class="num">≈ $20–25</td></tr>
+        <tr><td>4 · real run</td><td>Does practice across many tasks build skill?</td><td>(the real experiment)</td><td class="num">more</td></tr>
+        <tr><td>5 · held-out eval</td><td>Does the skill carry to companies it never saw?</td><td>Fooling yourself with training reward</td><td class="num">more</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">Stage 3 and stage 4 do not split the tasks in two. Stage 3 is a test: the same 8 tasks, practised over and over, and memorising them is allowed. Stage 4 is the training: all 82 tasks, each seen once or twice, so memorising is impossible and only general habits can improve. The split that protects the result is training pool versus held-out, by company, because tasks in one company share files and facts.</p>
+  <h3>Why 8 attempts per task</h3>
+  <div class="math">
+    <div class="f">P(group is mixed) = 1 − p<sup>G</sup> − (1 − p)<sup>G</sup></div>
+    <p>p is the chance one attempt succeeds, G the attempts per task. The two subtracted terms are "all succeed" and "all fail", the two cases with no contrast. This is for pass/fail; our partial-credit rewards make mixed groups even more likely.</p>
+  </div>
+  <div class="wide">
+    <table class="small">
+      <thead><tr><th>Attempts per task</th><th class="num">p = 0.2</th><th class="num">p = 0.5</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td class="num">32%</td><td class="num">50%</td></tr>
+        <tr><td>4</td><td class="num">59%</td><td class="num">88%</td></tr>
+        <tr><td>8 (ours)</td><td class="num">83%</td><td class="num">99%</td></tr>
+        <tr><td>16</td><td class="num">97%</td><td class="num">≈100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="prose">8 is where the curve flattens for a hard task: doubling to 16 buys 14 more points at twice the cost. The mean of 8 is also a steadier baseline than the mean of 4, so each advantage is less noisy.</p>
+  <h3>Why 4 tasks per step</h3>
+  <p class="prose">A step sees tasks × attempts. With 32 attempts in the budget, 16 × 2 would leave most groups all-same and wasted; 4 × 8 keeps the contrast. The cost of few tasks is a noisy update driven by only 4 tasks, which is why the learning rate is small (1e-5) and the gradient is clipped. Labs with bigger budgets keep 8–16 attempts and add tasks.</p>
+  <h3>Why these 8 tasks for the overfit set</h3>
+  <div class="math">
+    <div class="f">spread of a pass/fail reward = p × (1 − p)</div>
+    <p>0.25 at p = 0.5, 0.16 at p = 0.2, 0.09 at p = 0.1, 0 at p = 0 or 1. A bigger spread means bigger advantages and a stronger push per step, so tasks near 50% learn fastest.</p>
+  </div>
+  <ul class="plain">
+    <li><strong>Few enough to revisit:</strong> 15 steps × 4 groups ÷ 8 tasks = 7.5 visits each. With Mercor's 32 overfit tasks at our 4 per step, each would be seen under twice.</li>
+    <li><strong>Enough to trust:</strong> one task per company, so "reward went up" is not one lucky task.</li>
+    <li><strong>In the middle:</strong> mixed tasks with mean near 0.5 and room to improve.</li>
+  </ul>
+  <h3>From the grading side</h3>
+  <ul class="plain">
+    <li><strong>The reward is the judge.</strong> Judge mistakes become fake advantages, which is why its noise was measured first (0.4% of verdicts flip).</li>
+    <li><strong>Partial credit</strong> (fraction of rubric lines met) gives finer contrasts than pass/fail.</li>
+    <li><strong>A failed grading is missing data, not a 0.</strong> Scoring it 0 would punish the model for our infrastructure.</li>
+    <li><strong>Eval:</strong> 3 passes per held-out task because one attempt is noisy; base and final on the same tasks; uncertainty resampled over companies; report the final checkpoint, never the best one on the test set.</li>
+  </ul>
+  <h3>What others do</h3>
+  <div class="wide">
+    <table>
+      <thead><tr><th></th><th>Per step</th><th>Before training</th><th>Debug gate</th><th>Eval</th></tr></thead>
+      <tbody>
+        <tr><td>Math RL (DAPO, 2025)</td><td>512 problems × 16</td><td>Drops all-right and all-wrong groups and samples more ("dynamic sampling")</td><td>Ablations</td><td>AIME, averaged over many samples</td></tr>
+        <tr><td>Mercor, APEX-Agents</td><td>16 × 16</td><td>Overfit tasks chosen for non-zero variance offline</td><td>Overfit 32 tasks, 32 × 8, sync: "if you cannot overfit a handful of tasks, an end-to-end run has no chance"</td><td>480 public tasks × 3</td></tr>
+        <tr><td>Marin, open lab</td><td>64 × 8 agentic; 32 × 8</td><td><code>data-short</code>: 256 tasks × 4, measure the share with both passing and failing answers</td><td><code>data-medium</code>: 25 updates, eval at step 0 and 25; a nightly toy task proves the loop learns</td><td>Pinned evals, several samples per item</td></tr>
+        <tr><td>Us</td><td>4 × 8</td><td>Stage 2: 16 tasks × 4, then 8 more</td><td>Stage 3: 8 tasks, 15 steps</td><td>55 held-out × 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">Mercor and Marin rows from <code>reports/A_recipe.md</code> and <code>reports/F_open_recipes.md</code>. The general rule "overfit a small batch before a full run" predates RL; it is standard deep-learning debugging practice.</p>
+</section>
+
+<section id="code">
+  <h2>Where to read the code</h2>
+  <div class="wide">
+    <table>
+      <thead><tr><th>What</th><th>Where</th><th>Readable?</th></tr></thead>
+      <tbody>
+        <tr><td>Our env, renderer fix, append-only history</td><td><code>src/apexrl/tinker_env.py</code></td><td><span class="chip ok">ours</span></td></tr>
+        <tr><td>Tools, sandbox, grading</td><td><code>src/apexrl/tools.py</code>, <code>world.py</code>, <code>grading.py</code></td><td><span class="chip ok">ours</span></td></tr>
+        <tr><td>The Tinker driver function</td><td><code>stage1/modal_app.py</code> (<code>tinker_probe</code>)</td><td><span class="chip ok">ours</span></td></tr>
+        <tr><td>Cookbook: rollouts, training data, the training loop</td><td><code>external/tinker-cookbook/tinker_cookbook/rl/</code> · <a href="https://github.com/thinking-machines-lab/tinker-cookbook">GitHub</a></td><td><span class="chip ok">open</span></td></tr>
+        <tr><td>Cookbook: renderers (messages ↔ tokens)</td><td><code>external/tinker-cookbook/tinker_cookbook/renderers/nemotron3.py</code></td><td><span class="chip ok">open</span></td></tr>
+        <tr><td>Tinker SDK: the HTTP client and its types</td><td><a href="https://github.com/thinking-machines-lab/tinker">thinking-machines-lab/tinker</a></td><td><span class="chip info">open, thin</span></td></tr>
+        <tr><td>Tinker's GPU servers: cache, batching, LoRA serving</td><td>—</td><td><span class="chip warn">closed</span></td></tr>
+        <tr><td>The same task on raw GPUs</td><td><a href="https://github.com/Mercor-Intelligence/ApexAgents-SkyRL-Recipe">Mercor's SkyRL recipe</a> (listed in <code>external/PINS.txt</code>)</td><td><span class="chip ok">open</span></td></tr>
+        <tr><td>Serving engines</td><td><a href="https://github.com/vllm-project/vllm">vLLM</a>, <a href="https://github.com/sgl-project/sglang">SGLang</a></td><td><span class="chip ok">open</span></td></tr>
+        <tr><td>Long-form notes</td><td><code>docs/04_TRAINING_STACK.md</code>, <code>docs/06_ONE_RL_STEP_WALKTHROUGH.md</code></td><td><span class="chip ok">ours</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">Tinker docs used for the console sections: <a href="https://tinker-docs.thinkingmachines.ai/tinker/data-model/">Data model</a> · <a href="https://tinker-docs.thinkingmachines.ai/tinker/session-metrics/">Session metrics</a>.</p>
+</section>
+
+<footer>apex-agents-rl · internal notes · written after stage 2, November 2026. Companion to <code>docs/07_MODAL_EXPLAINED.html</code>.</footer>
+</div>
+
+<script>
+(function () {
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#tour input[type="checkbox"]'));
+  var out = document.getElementById('tour-progress');
+  var KEY = 'apexrl-tinker-tour';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function render() {
+    var n = 0;
+    boxes.forEach(function (b) { b.closest('li').classList.toggle('done', b.checked); if (b.checked) n++; });
+    out.textContent = n + ' of ' + boxes.length + ' done';
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', function () {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
